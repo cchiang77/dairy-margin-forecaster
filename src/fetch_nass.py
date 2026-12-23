@@ -1,5 +1,6 @@
 import os
 import requests
+import pandas as pd
 from dotenv import load_dotenv
 
 # 1. Load your API key (same as check_key.py)
@@ -29,3 +30,13 @@ rows = response.json()["data"]
 # 6. Look at what came back
 print(len(rows))   # how many rows
 print(rows[0])   # the first row
+
+df = pd.DataFrame(rows)
+df["date"] = pd.to_datetime(df["year"].astype(str) + "-" + df["begin_code"] + "-01")
+df["price"] = pd.to_numeric(df["Value"].str.replace(",", ""))
+
+df = df[["date", "price"]].sort_values("date").reset_index(drop=True)
+
+print(df.head())
+print(df.tail())
+print(df.dtypes)
