@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Raw downloads (re-fetch with src/fetch_nass.py)
+data/raw/*
+!data/raw/.gitkeep
